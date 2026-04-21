@@ -4,9 +4,9 @@ Extensao do projeto da **Fase 1** ([`fase1/cap1`](../../fase1/cap1/README.md)): 
 
 ## Demonstracao em video
 
-Substitua pelo link real do YouTube (**nao listado**, ate 5 minutos):
+Link do YouTube (**nao listado**, ate 5 minutos):
 
-`https://www.youtube.com/watch?v=SUBSTITUIR_PELO_ID_DO_VIDEO`
+`https://youtu.be/vFNnWY866Ec`
 
 ## Requisitos
 
@@ -15,14 +15,14 @@ Substitua pelo link real do YouTube (**nao listado**, ate 5 minutos):
 
 ## Estrutura desta pasta
 
-| Caminho | Descricao |
-|---------|-----------|
-| [`wokwi/diagram.json`](wokwi/diagram.json) | Circuito Wokwi (ESP32, botoes N/P/K, LDR, DHT22, rele). **Importante:** use `esp:D21`, `esp:D2`, etc.; `esp:21` sem o `D` nao liga. Este DevKit **so tem** `GND.1` e `GND.2` (nao use `GND.3`). |
-| [`wokwi/sketch.ino`](wokwi/sketch.ino) | Firmware Arduino para ESP32. |
-| [`wokwi/libraries.txt`](wokwi/libraries.txt) | Dependencias do gerenciador de bibliotecas (DHT). |
-| [`data/telemetria_exemplo.csv`](data/telemetria_exemplo.csv) | Amostras para rodar o script R sem depender do simulador. |
-| [`r_app/irrigacao_decisao.R`](r_app/irrigacao_decisao.R) | **Ir além:** estatistica descritiva + regressao logistica + regra por quantis. |
-| [`docs/circuito.svg`](docs/circuito.svg) | Diagrama de ligacoes (complementar aos prints do Wokwi). |
+| Caminho                                                      | Descricao                                                                                                                                                                                       |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`wokwi/diagram.json`](wokwi/diagram.json)                   | Circuito Wokwi (ESP32, botoes N/P/K, LDR, DHT22, rele). **Importante:** use `esp:D21`, `esp:D2`, etc.; `esp:21` sem o `D` nao liga. Este DevKit **so tem** `GND.1` e `GND.2` (nao use `GND.3`). |
+| [`wokwi/sketch.ino`](wokwi/sketch.ino)                       | Firmware Arduino para ESP32.                                                                                                                                                                    |
+| [`wokwi/libraries.txt`](wokwi/libraries.txt)                 | Dependencias do gerenciador de bibliotecas (DHT).                                                                                                                                               |
+| [`data/telemetria_exemplo.csv`](data/telemetria_exemplo.csv) | Amostras para rodar o script R sem depender do simulador.                                                                                                                                       |
+| [`r_app/irrigacao_decisao.R`](r_app/irrigacao_decisao.R)     | **Ir além:** estatistica descritiva + regressao logistica + regra por quantis.                                                                                                                  |
+| [`docs/circuito.svg`](docs/circuito.svg)                     | Diagrama de ligacoes (complementar aos prints do Wokwi).                                                                                                                                        |
 
 **Entrega FIAP:** inclua **capturas de tela** do Wokwi mostrando o circuito montado em `docs/` (ex.: `docs/wokwi-print.png`) e referencie-as abaixo. O SVG serve como resumo; o enunciado pede imagens do circuito na plataforma — use prints reais do simulador.
 
@@ -38,14 +38,14 @@ Esquema de referencia (vetorial):
 
 ## Pinagem e convencoes
 
-| Funcao | GPIO | Observacao |
-|--------|------|------------|
-| Botao N (nutriente) | 13 | `INPUT_PULLUP`; **pressionado = LOW = adequado** (1 no CSV). |
-| Botao P | 12 | Idem. |
-| Botao K | 14 | Idem. |
-| LDR (proxy pH) | 34 | Modulo **`wokwi-photoresistor-sensor`**: ligar **AO** ao **GPIO 34**, **VCC** a 3V3 e **GND** ao GND (o modulo ja inclui o divisor com 10 kΩ). No Wokwi, clique no sensor e ajuste **lux** / luz para mudar o `pH(sim)`. |
-| DHT22 (proxy umidade do solo) | 21 | `DHTesp` (“DHT sensor library for ESPx”); **DATA no GPIO 21** (`esp:D21`) com **pull-up 10 kΩ** para 3V3; no Wokwi ajuste umidade/temperatura pelo painel do componente. |
-| Rele (bomba) | 2 | No **Wokwi Relay Module** (npn padrao), **IN em LOW** aciona o caminho **COM–NO**; o firmware usa **LOW = bomba ligada**. |
+| Funcao                        | GPIO | Observacao                                                                                                                                                                                                               |
+| ----------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Botao N (nutriente)           | 13   | `INPUT_PULLUP`; **pressionado = LOW = adequado** (1 no CSV).                                                                                                                                                             |
+| Botao P                       | 12   | Idem.                                                                                                                                                                                                                    |
+| Botao K                       | 14   | Idem.                                                                                                                                                                                                                    |
+| LDR (proxy pH)                | 34   | Modulo **`wokwi-photoresistor-sensor`**: ligar **AO** ao **GPIO 34**, **VCC** a 3V3 e **GND** ao GND (o modulo ja inclui o divisor com 10 kΩ). No Wokwi, clique no sensor e ajuste **lux** / luz para mudar o `pH(sim)`. |
+| DHT22 (proxy umidade do solo) | 21   | `DHTesp` (“DHT sensor library for ESPx”); **DATA no GPIO 21** (`esp:D21`) com **pull-up 10 kΩ** para 3V3; no Wokwi ajuste umidade/temperatura pelo painel do componente.                                                 |
+| Rele (bomba)                  | 2    | No **Wokwi Relay Module** (npn padrao), **IN em LOW** aciona o caminho **COM–NO**; o firmware usa **LOW = bomba ligada**.                                                                                                |
 
 ## Cultura e fundamentacao (cafe)
 
@@ -89,7 +89,7 @@ Copie apenas os valores **sem** o prefixo `CSV;` para montar um arquivo `.csv` (
 
 1. Crie um novo projeto **ESP32** no Wokwi.
 2. Copie o conteudo de [`wokwi/diagram.json`](wokwi/diagram.json) e [`wokwi/sketch.ino`](wokwi/sketch.ino).
-3. Adicione as bibliotecas listadas em [`wokwi/libraries.txt`](wokwi/libraries.txt) (Menu *Manage Libraries* ou arquivo equivalente no editor).
+3. Adicione as bibliotecas listadas em [`wokwi/libraries.txt`](wokwi/libraries.txt) (Menu _Manage Libraries_ ou arquivo equivalente no editor).
 4. Inicie a simulacao; abra o **Serial Monitor** (115200 baud).
 5. Interaja com botoes, **lux / luz no modulo fotoresistor** (painel ao clicar no sensor) e **sliders do DHT22** para ver o rele mudar de estado.
 
