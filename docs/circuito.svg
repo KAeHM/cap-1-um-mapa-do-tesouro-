@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520">
+  <rect width="920" height="520" fill="#f7f7f2"/>
+  <text x="460" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1a1a1a">FarmTech Fase 2  esquema de ligacoes (referencia)</text>
+  <text x="460" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#444">Reproduza no Wokwi conforme diagram.json; pinagem detalhada no README.</text>
+  <rect x="40" y="90" width="200" height="120" rx="10" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
+  <text x="140" y="130" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="16">ESP32 DevKit</text>
+  <text x="140" y="155" text-anchor="middle" fill="#e8f5e9" font-family="Segoe UI, Arial, sans-serif" font-size="12">GPIO13/12/14 botoes N,P,K</text>
+  <text x="140" y="175" text-anchor="middle" fill="#e8f5e9" font-family="Segoe UI, Arial, sans-serif" font-size="12">GPIO34 AO modulo fotoresistor</text>
+  <text x="140" y="195" text-anchor="middle" fill="#e8f5e9" font-family="Segoe UI, Arial, sans-serif" font-size="12">GPIO21 DHT22+10k pull-up | GPIO2 rele IN</text>
+  <rect x="300" y="100" width="150" height="36" rx="6" fill="#66bb6a" stroke="#2e7d32"/>
+  <text x="375" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b5e20">Botao N</text>
+  <rect x="300" y="150" width="150" height="36" rx="6" fill="#66bb6a" stroke="#2e7d32"/>
+  <text x="375" y="173" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b5e20">Botao P</text>
+  <rect x="300" y="200" width="150" height="36" rx="6" fill="#66bb6a" stroke="#2e7d32"/>
+  <text x="375" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b5e20">Botao K</text>
+  <line x1="240" y1="115" x2="300" y2="118" stroke="#333" stroke-width="2"/>
+  <line x1="240" y1="140" x2="300" y2="168" stroke="#333" stroke-width="2"/>
+  <line x1="240" y1="165" x2="300" y2="218" stroke="#333" stroke-width="2"/>
+  <rect x="520" y="95" width="160" height="90" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="600" y="125" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5d4037">DHT22 (proxy solo)</text>
+  <text x="600" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#6d4c41">VCC 3V3 | GND | DATA GPIO21 + pull-up 10k</text>
+  <line x1="240" y1="190" x2="520" y2="140" stroke="#1976d2" stroke-width="2"/>
+  <rect x="520" y="210" width="180" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="610" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0d47a1">Modulo fotoresistor (LDR)</text>
+  <text x="610" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1565c0">VCC 3V3 | GND | AO no ADC34</text>
+  <text x="610" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1565c0">(divisor 10k integrado no modulo Wokwi)</text>
+  <line x1="240" y1="175" x2="520" y2="250" stroke="#6a1b9a" stroke-width="2"/>
+  <rect x="740" y="120" width="140" height="100" rx="8" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+  <text x="810" y="155" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1a237e">Rele (bomba)</text>
+  <text x="810" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#283593">IN GPIO2 | VCC | GND</text>
+  <line x1="240" y1="205" x2="740" y2="170" stroke="#c62828" stroke-width="2"/>
+  <text x="460" y="380" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#333">Botoes: um terminal ao GPIO, outro ao GND (pull-up interno: pressionado = LOW = nutriente adequado).</text>
+  <text x="460" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#333">Substituicao didatica: DHT22 mede umidade do ar no Wokwi; tratamos como proxy de umidade do solo.</text>
+  <text x="460" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#333">Print de tela do Wokwi: adicione captura real em docs/ e referencie no README para a entrega FIAP.</text>
+</svg>

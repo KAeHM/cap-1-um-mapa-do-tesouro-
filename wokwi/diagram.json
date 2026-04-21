@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "author": "FarmTech Solutions",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": -76.9,
+      "left": -443.37,
+      "attrs": { "builder": "arduino-cli" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -114.9,
+      "left": -207,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -76.6,
+      "left": -124.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnN",
+      "top": -214.6,
+      "left": -326.4,
+      "attrs": { "color": "green", "label": "N" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnP",
+      "top": -147.4,
+      "left": -326.4,
+      "attrs": { "color": "green", "label": "P" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnK",
+      "top": -80.2,
+      "left": -326.4,
+      "attrs": { "color": "green", "label": "K" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -188,
+      "left": 28,
+      "attrs": { "lux": "400" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rpudht",
+      "top": 99.95,
+      "left": -211.2,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["esp:3V3", "dht1:VCC", "red", ["h0"]],
+    ["esp:GND.1", "dht1:GND", "black", ["h0"]],
+    ["esp:3V3", "rpudht:1", "red", ["h0"]],
+    ["rpudht:2", "dht1:SDA", "red", ["h0"]],
+    ["esp:D21", "dht1:SDA", "green", ["h0"]],
+    ["esp:3V3", "relay1:VCC", "red", ["h0"]],
+    ["esp:GND.1", "relay1:GND", "black", ["h0"]],
+    ["esp:D2", "relay1:IN", "orange", ["h0"]],
+    ["esp:D13", "btnN:1.l", "green", ["h0"]],
+    ["esp:GND.2", "btnN:2.r", "black", ["h0"]],
+    ["esp:D12", "btnP:1.l", "green", ["h0"]],
+    ["esp:GND.2", "btnP:2.r", "black", ["h0"]],
+    ["esp:D14", "btnK:1.l", "green", ["h0"]],
+    ["esp:GND.2", "btnK:2.r", "black", ["h0"]],
+    ["esp:3V3", "ldr1:VCC", "red", ["h0"]],
+    ["esp:GND.2", "ldr1:GND", "black", ["h0"]],
+    ["ldr1:AO", "esp:D34", "gold", ["h0"]]
+  ],
+  "dependencies": {}
+}
